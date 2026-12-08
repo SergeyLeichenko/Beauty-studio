@@ -1,0 +1,129 @@
+
+@import "tailwindcss";
+
+/* ========================================
+   LIGHT THEME
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --theme-primary: #C58B86;
+  --theme-primary-dark: #A96F6A;
+  --theme-primary-light: #E8C5C0;
+
+  /* Backgrounds */
+  --theme-background: #FAF7F4;
+  --theme-surface: #FFFFFF;
+  --theme-surface-alt: #F3ECE7;
+
+  /* Text */
+  --theme-text: #302A29;
+  --theme-text-secondary: #625753;
+  --theme-muted: #8C817D;
+
+  /* Borders */
+  --theme-border: #E8DED8;
+
+  /* Status */
+  --theme-success: #6B8F71;
+  --theme-warning: #C69A56;
+  --theme-error: #C76D6D;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand */
+  --theme-primary: #D9A39D;
+  --theme-primary-dark: #C58B86;
+  --theme-primary-light: #E8C5C0;
+
+  /* Backgrounds */
+  --theme-background: #211D1C;
+  --theme-surface: #2D2726;
+  --theme-surface-alt: #39312F;
+
+  /* Text */
+  --theme-text: #F7F0EC;
+  --theme-text-secondary: #D0C2BC;
+  --theme-muted: #A99A94;
+
+  /* Borders */
+  --theme-border: #514541;
+
+  /* Status */
+  --theme-success: #91B995;
+  --theme-warning: #E2B66F;
+  --theme-error: #E58D8D;
+}
+
+/* ========================================
+   TAILWIND TOKENS
+======================================== */
+
+@theme {
+  /* Brand */
+  --color-primary: var(--theme-primary);
+  --color-primary-dark: var(--theme-primary-dark);
+  --color-primary-light: var(--theme-primary-light);
+
+  /* Backgrounds */
+  --color-background: var(--theme-background);
+  --color-surface: var(--theme-surface);
+  --color-surface-alt: var(--theme-surface-alt);
+
+  /* Text */
+  --color-text: var(--theme-text);
+  --color-text-secondary: var(--theme-text-secondary);
+  --color-muted: var(--theme-muted);
+
+  /* Borders */
+  --color-border: var(--theme-border);
+
+  /* Status */
+  --color-success: var(--theme-success);
+  --color-warning: var(--theme-warning);
+  --color-error: var(--theme-error);
+
+  /* Fonts */
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--theme-background);
+  color: var(--theme-text);
+  font-family: var(--font-sans);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: var(--theme-primary-light);
+  color: var(--theme-text);
+}

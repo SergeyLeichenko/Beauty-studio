@@ -1,0 +1,198 @@
+{
+  "common": {
+    "home": "Home",
+    "services": "Services",
+    "specialists": "Specialists",
+    "about": "About us",
+    "contacts": "Contacts",
+    "booking": "Book an appointment",
+    "shop": "Shop"
+  },
+  "home": {
+    "label": "Beauty & Care",
+    "title": "Your beauty is our care",
+    "subtitle": "Discover a space of beauty, harmony and self-care. Professional services and an individual approach to every client.",
+    "button": "Book a service"
+  },
+  "services": {
+    "label": "Our services",
+    "title": "Hair beauty & care",
+    "all": "All services",
+    "coloring": "Hair Coloring",
+    "coloringDescription": "Modern coloring techniques, balayage, airtouch and personalized hair color.",
+    "haircut": "Haircut",
+    "haircutDescription": "Professional women's haircuts, styling and personalized looks.",
+    "restoration": "Hair Restoration",
+    "restorationDescription": "Deep repair, reconstruction and professional care for damaged hair."
+  },
+  "footer": {
+    "description": "A beauty space where professionalism meets care for you.",
+    "navigation": "Navigation",
+    "contacts": "Contacts",
+    "workingHours": "Working hours",
+    "weekdays": "Mon – Fri",
+    "weekend": "Sat – Sun"
+  },
+    "servicesPage": {
+    "metaTitle": "Services | Beauty Studio",
+    "metaDescription": "Beauty Studio services: hair coloring, haircuts and professional hair restoration.",
+    "eyebrow": "BEAUTY STUDIO",
+    "title": "Services for beautiful and healthy hair",
+    "description": "We combine professional care, modern techniques and an individual approach to highlight your natural beauty.",
+    "ctaTitle": "Time to take care of your hair?",
+    "ctaDescription": "Choose a service and book an appointment with our specialist. We will help you find the best option for you.",
+    "ctaButton": "Book an appointment"
+  },
+  "serviceDetails": {
+    "back": "All services",
+    "book": "Book an appointment",
+    "careLabel": "Care for your beauty",
+    "benefitsLabel": "Our approach",
+    "benefitsTitle": "Beauty begins with care",
+    "processLabel": "Our process",
+    "processTitle": "How it works",
+    "ctaTitle": "It's time to take care of yourself",
+    "ctaDescription": "Choose a convenient time and trust our specialists with your look",
+
+    "coloring": {
+      "title": "Hair Coloring",
+      "subtitle": "A color that highlights your individuality",
+      "description": "We create a harmonious hair color based on your style, preferences and individual features. We choose a coloring technique for a beautiful and well-groomed result.",
+      "features": [
+        "Personalized color selection",
+        "Modern techniques: balayage, airtouch and more",
+        "Professional hair products",
+        "Home hair care recommendations"
+      ],
+      "steps": [
+        "Consultation and discussion of your desired result",
+        "Choosing the color and coloring technique",
+        "Professional coloring procedure",
+        "Final care and recommendations"
+      ]
+    },
+
+    "haircut": {
+      "title": "Haircut",
+      "subtitle": "A perfect shape that complements your style",
+      "description": "We choose a haircut based on your face shape, hair texture and personal style. Our goal is to create a shape that is easy to maintain and style every day.",
+      "features": [
+        "Personalized haircut selection",
+        "Consideration of hair texture and density",
+        "Professional cutting techniques",
+        "Styling and hair care advice"
+      ],
+      "steps": [
+        "Consultation and discussion of your preferences",
+        "Choosing the shape and length",
+        "Professional haircut",
+        "Styling and recommendations"
+      ]
+    },
+
+    "restoration": {
+      "title": "Hair Restoration",
+      "subtitle": "Bring back softness, smoothness and a healthy look",
+      "description": "Professional hair care and restoration treatments designed to improve the appearance of your hair. We select treatments based on its condition and individual needs.",
+      "features": [
+        "Personalized treatment selection",
+        "Care for dry and damaged hair",
+        "Improved smoothness and appearance",
+        "Recommendations for maintaining results"
+      ],
+      "steps": [
+        "Hair condition and needs assessment",
+        "Choosing the right products and treatment",
+        "Professional hair care procedure",
+        "Final result and recommendations"
+      ]
+    }
+  },
+  "about": {
+    "metaTitle": "About Us | Beauty Studio",
+    "metaDescription": "Learn more about Beauty Studio, our philosophy and our approach to hair care.",
+    "eyebrow": "OUR STORY",
+    "title": "Beauty begins with taking care of yourself",
+    "description": "Beauty Studio is a space where professional hair care meets a cozy atmosphere, attention to detail and an individual approach.",
+    "imageAlt": "Beauty Studio salon interior",
+    "servicesButton": "Our services",
+    "philosophyLabel": "OUR PHILOSOPHY",
+    "philosophyTitle": "We believe in beauty that celebrates individuality",
+    "philosophyText1": "Every client has a unique story, preferences and needs. Our goal is not only to create a beautiful hairstyle but also to help you feel confident.",
+    "philosophyText2": "We pay attention to your hair condition, use modern techniques and choose treatments according to your needs.",
+    "valuesLabel": "OUR VALUES",
+    "valuesTitle": "What matters to us",
+    "values": {
+      "individual": {
+        "title": "Individual approach",
+        "description": "We consider your preferences, style and hair characteristics."
+      },
+      "quality": {
+        "title": "Quality",
+        "description": "We pay attention to details and the results of every treatment."
+      },
+      "care": {
+        "title": "Care",
+        "description": "We care about the health, beauty and natural look of your hair."
+      },
+      "professionalism": {
+        "title": "Professionalism",
+        "description": "We continuously improve our skills and use modern techniques."
+      }
+    },
+    "ctaTitle": "Give yourself a little care",
+    "ctaDescription": "Choose a treatment and discover Beauty Studio."
+  },
+  "contacts": {
+    "metaTitle": "Contacts | Beauty Studio",
+    "metaDescription": "Beauty Studio contact information. Find out how to reach us and book an appointment.",
+    "eyebrow": "GET IN TOUCH",
+    "title": "We would love to see you",
+    "description": "Have a question or want to book a treatment? Contact us or use our online booking service.",
+    "addressTitle": "Our address",
+    "addressValue": "Add salon address",
+    "phoneTitle": "Phone",
+    "phoneValue": "Add contact phone number",
+    "emailTitle": "Email",
+    "emailValue": "Add salon email",
+    "hoursTitle": "Opening hours",
+    "hoursValue": "Add working days and hours",
+    "ctaTitle": "We will help you find the right treatment",
+    "ctaDescription": "Choose a convenient time for your visit. We will be happy to take care of your hair.",
+    "servicesButton": "View services",
+    "socialLabel": "Follow us on social media",
+    "socialValue": "Add Instagram link",
+    "mapTitle": "How to find us",
+    "mapDescription": "A map with the Beauty Studio location will be displayed here."
+  },
+  "booking": {
+    "service": "Service",
+    "selectService": "Select a service",
+    "specialist": "Specialist",
+    "anySpecialist": "Any specialist",
+    "date": "Date",
+    "time": "Time",
+    "selectTime": "Select a time",
+    "name": "Your name",
+    "namePlaceholder": "Enter your name",
+    "phone": "Phone number",
+    "email": "Email address",
+    "comment": "Comment",
+    "commentPlaceholder": "Your wishes or additional information...",
+    "submit": "Book an appointment",
+    "submitting": "Submitting...",
+    "requiredFields": "* Required fields",
+    "validation": {
+      "serviceRequired": "Please select a service",
+      "dateRequired": "Please select a date",
+      "datePast": "You cannot select a date in the past",
+      "timeRequired": "Please select a time",
+      "nameMin": "Name must contain at least 2 characters",
+      "nameMax": "Name cannot exceed 100 characters",
+      "phoneRequired": "Please enter your phone number",
+      "phoneInvalid": "Please enter a valid phone number",
+      "emailInvalid": "Please enter a valid email address",
+      "commentMax": "Comment cannot exceed 500 characters"
+    }
+  }
+}
