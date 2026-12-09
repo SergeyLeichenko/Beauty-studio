@@ -16,6 +16,7 @@ const { t } = useI18n();
 const navigation: NavigationItem[] = [
   { label: "common.home", path: "/" },
   { label: "common.services", path: "/services" },
+  { label: "common.products", path: "/shop" },
   { label: "common.about", path: "/about" },
   { label: "common.contacts", path: "/contacts" },
 ];

@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-vue-next";
 const localePath = useLocalePath();
 
 const isMenuOpen = ref<boolean>(false);
+const isCartOpen = ref(false);
 </script>
 
 <template>
@@ -41,7 +42,9 @@ const isMenuOpen = ref<boolean>(false);
         <LayoutLanguageSwitch />
 
         <!-- Cart -->
-        <LayoutAppBasket />
+        <LayoutAppCart @open-cart="isCartOpen = true" />
+
+        <CartDrawer :open="isCartOpen" @close="isCartOpen = false" />
 
         <!-- User -->
         <LayoutAppUser />

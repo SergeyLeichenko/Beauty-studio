@@ -2,6 +2,7 @@
   "common": {
     "home": "Home",
     "services": "Services",
+    "products": "Products",
     "specialists": "Specialists",
     "about": "About us",
     "contacts": "Contacts",
@@ -33,7 +34,7 @@
     "weekdays": "Mon – Fri",
     "weekend": "Sat – Sun"
   },
-    "servicesPage": {
+  "servicesPage": {
     "metaTitle": "Services | Beauty Studio",
     "metaDescription": "Beauty Studio services: hair coloring, haircuts and professional hair restoration.",
     "eyebrow": "BEAUTY STUDIO",
@@ -194,5 +195,69 @@
       "emailInvalid": "Please enter a valid email address",
       "commentMax": "Comment cannot exceed 500 characters"
     }
+  },
+  "shop": {
+    "hero": {
+      "title": "Beauty Shop",
+      "subtitle": "Professional cosmetics and hair care products. Choose the best for your beauty."
+    },
+    "seo": {
+      "description": "Beauty Studio online shop. Professional cosmetics and hair care products."
+    },
+    "products": {
+      "title": "Our Products",
+      "count": "Products found: {count}"
+    },
+    "badges": {
+      "new": "New",
+      "bestseller": "Bestseller",
+      "sale": "Sale"
+    },
+    "categories": {
+      "shampoo": "Shampoos",
+      "conditioner": "Conditioners",
+      "mask": "Hair Masks",
+      "styling": "Styling",
+      "care": "Hair Care"
+    },
+    "filters": {
+      "title": "Filters",
+      "reset": "Reset filters",
+      "category": "Category",
+      "allCategories": "All categories",
+      "minPrice": "Minimum price (₴)",
+      "maxPrice": "Maximum price (₴)",
+      "sortBy": "Sort by",
+      "popular": "Most popular",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low",
+      "newest": "Newest first"
+    },
+    "search": {
+      "label": "Search products",
+      "placeholder": "Search for a product...",
+      "clear": "Clear search"
+    },
+    "addToCart": "Add to cart",
+    "viewDetails": "View details",
+    "outOfStock": "Out of stock",
+    "empty": {
+      "title": "No products found",
+      "description": "Try changing your search query or resetting the filters."
+    },
+    "cart": {
+      "increaseQuantity": "Increase quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "removeItem": "Remove item",
+      "subtotal": "Subtotal",
+      "title": "Shopping Cart",
+      "empty": {
+        "title": "Your cart is empty",
+        "description": "Add products from our shop to place an order."
+      },
+      "checkout": "Proceed to checkout",
+      "total": "Total"
+    },
+    "backToShop": "Back to shop"
   }
 }
