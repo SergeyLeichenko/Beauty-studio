@@ -1,10 +1,16 @@
-<script setup lang="ts">
-import { Search, X } from "lucide-vue-next";
 
-const props = defineProps<{
-  modelValue: string;
-  placeholder?: string;
-}>();
+<script setup lang="ts">
+import { Search } from "lucide-vue-next";
+
+const props = withDefaults(
+  defineProps<{
+    modelValue: string;
+    placeholder?: string;
+  }>(),
+  {
+    placeholder: "",
+  },
+);
 
 const emit = defineEmits<{
   "update:modelValue": [value: string];
@@ -13,6 +19,7 @@ const emit = defineEmits<{
 const { t } = useI18n();
 
 const searchInput = ref(props.modelValue);
+
 let debounceTimer: ReturnType<typeof setTimeout> | undefined;
 
 watch(
@@ -37,6 +44,7 @@ watch(searchInput, (value) => {
 const clearSearch = () => {
   if (debounceTimer) {
     clearTimeout(debounceTimer);
+    debounceTimer = undefined;
   }
 
   searchInput.value = "";
@@ -52,22 +60,17 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="relative w-full">
-    <label for="product-search" class="sr-only">
-      {{ t("shop.search.label") }}
-    </label>
-
     <Search
       :size="20"
-      class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
+      class="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted"
     />
 
-    <input
+    <LayoutFormAppInput
       id="product-search"
       v-model="searchInput"
       type="search"
       :placeholder="placeholder || t('shop.search.placeholder')"
-      autocomplete="off"
-      class="h-12 w-full rounded-full border border-border bg-surface py-3 pl-12 pr-12 text-sm text-text outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
+      :custom-class="'h-12 w-full rounded-full border border-border bg-surface py-3 pl-12 pr-12 text-sm text-text outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10'"
     />
 
     <button
@@ -77,7 +80,6 @@ onBeforeUnmount(() => {
       class="absolute right-4 top-1/2 flex -translate-y-1/2 items-center justify-center text-muted transition-colors hover:text-text"
       @click="clearSearch"
     >
-      <X :size="18" />
     </button>
   </div>
 </template>

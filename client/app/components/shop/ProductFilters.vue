@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { Filter, RotateCcw } from "lucide-vue-next";
+
+// Types
 import type {
   ProductCategory,
   ProductFilters as ProductFiltersType,
   ProductSortOption,
 } from "@/types/product";
+import type { SelectOption } from "@/types/app";
 
 const props = defineProps<{
   modelValue: ProductFiltersType;
@@ -16,37 +19,21 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 
-const categories: (ProductCategory | "all")[] = [
-  "all",
-  "shampoo",
-  "conditioner",
-  "mask",
-  "styling",
-  "care",
+const categoryOptions: SelectOption[] = [
+  { label: "shop.filters.allCategories", value: "all" },
+  { label: "shop.categories.shampoo", value: "shampoo" },
+  { label: "shop.categories.conditioner", value: "conditioner" },
+  { label: "shop.categories.mask", value: "mask" },
+  { label: "shop.categories.styling", value: "styling" },
+  { label: "shop.categories.care", value: "care" },
 ];
 
-const sortOptions: ProductSortOption[] = [
-  "popular",
-  "price-asc",
-  "price-desc",
-  "newest",
+const sortOptions: SelectOption[] = [
+  { label: "shop.filters.popular", value: "popular" },
+  { label: "shop.filters.priceAsc", value: "price-asc" },
+  { label: "shop.filters.priceDesc", value: "price-desc" },
+  { label: "shop.filters.newest", value: "newest" },
 ];
-
-const categoryLabels: Record<string, string> = {
-  all: "shop.filters.allCategories",
-  shampoo: "shop.categories.shampoo",
-  conditioner: "shop.categories.conditioner",
-  mask: "shop.categories.mask",
-  styling: "shop.categories.styling",
-  care: "shop.categories.care",
-};
-
-const sortLabels: Record<ProductSortOption, string> = {
-  popular: "shop.filters.popular",
-  "price-asc": "shop.filters.priceAsc",
-  "price-desc": "shop.filters.priceDesc",
-  newest: "shop.filters.newest",
-};
 
 const updateFilter = <K extends keyof ProductFiltersType>(
   key: K,
@@ -94,92 +81,58 @@ const resetFilters = () => {
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
       <!-- Category -->
-      <div>
-        <label
-          for="product-category"
-          class="mb-2 block text-sm font-medium text-text"
-        >
-          {{ t("shop.filters.category") }}
-        </label>
-
-        <select
-          id="product-category"
-          :value="modelValue.category"
-          class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-text outline-none transition-colors focus:border-primary"
-          @change="
-            updateFilter(
-              'category',
-              ($event.target as HTMLSelectElement).value as
-                | ProductCategory
-                | 'all',
-            )
-          "
-        >
-          <option
-            v-for="category in categories"
-            :key="category"
-            :value="category"
-          >
-            {{ t(categoryLabels[category]) }}
-          </option>
-        </select>
-      </div>
+      <LayoutFormAppSelect
+        :model-value="modelValue.category"
+        label="shop.filters.category"
+        :options="categoryOptions"
+        @update:model-value="
+          updateFilter('category', $event as ProductCategory | 'all')
+        "
+      />
 
       <!-- Minimum price -->
-      <div>
-        <label for="min-price" class="mb-2 block text-sm font-medium text-text">
-          {{ t("shop.filters.minPrice") }}
-        </label>
-
-        <input
-          id="min-price"
-          type="number"
-          min="0"
-          :max="modelValue.maxPrice"
-          :value="modelValue.minPrice"
-          class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-text outline-none transition-colors focus:border-primary"
-          @change="
-            updateFilter(
-              'minPrice',
-              Math.max(
-                0,
-                Math.min(
-                  Number(($event.target as HTMLInputElement).value),
-                  modelValue.maxPrice,
-                ),
-              ),
-            )
-          "
-        />
-      </div>
+      <LayoutFormAppInput
+        :model-value="modelValue.minPrice"
+        type="number"
+        label="shop.filters.minPrice"
+        :min="0"
+        :max="modelValue.maxPrice"
+        @update:model-value="
+          updateFilter(
+            'minPrice',
+            Math.max(0, Math.min(Number($event), modelValue.maxPrice)),
+          )
+        "
+      />
 
       <!-- Maximum price -->
-      <div>
-        <label for="max-price" class="mb-2 block text-sm font-medium text-text">
-          {{ t("shop.filters.maxPrice") }}
-        </label>
-
-        <input
-          id="max-price"
-          type="number"
-          min="0"
-          :value="modelValue.maxPrice"
-          class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-text outline-none transition-colors focus:border-primary"
-          @change="
-            updateFilter(
-              'maxPrice',
-              Math.max(
-                modelValue.minPrice,
-                Number(($event.target as HTMLInputElement).value),
-              ),
-            )
-          "
-        />
-      </div>
+      <LayoutAppInput
+        :model-value="modelValue.maxPrice"
+        type="number"
+        :label="'shop.filters.maxPrice'"
+        :min="0"
+        :max="modelValue.maxPrice"
+        @update:model-value="
+          updateFilter(
+            'maxPrice',
+            Math.max(modelValue.minPrice, Number($event)),
+          )
+        "
+      />
     </div>
 
     <!-- Sorting -->
-    <div class="mt-6 border-t border-border pt-5">
+    <div
+      class="mt-6 border-t border-border pt-5 grid grid-cols-1 gap-6 md:grid-cols-3"
+    >
+      <LayoutAppSelect
+        :model-value="modelValue.sort"
+        :label="'shop.filters.sortBy'"
+        :options="sortOptions"
+        @update:model-value="updateFilter('sort', $event as ProductSortOption)"
+      />
+    </div>
+    <!-- <div class="mt-6 border-t border-border pt-5">
       <label
         for="product-sort"
         class="mb-2 block text-sm font-medium text-text"
@@ -202,6 +155,6 @@ const resetFilters = () => {
           {{ t(sortLabels[option]) }}
         </option>
       </select>
-    </div>
+    </div> -->
   </section>
 </template>

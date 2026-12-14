@@ -33,3 +33,8 @@ export interface ProductFilters {
   maxPrice: number;
   sort: ProductSortOption;
 }
+
+export type BadgeLabels = 
+  | "new"
+  | "bestseller"
+  | "sale"

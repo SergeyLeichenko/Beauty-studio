@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { ArrowUpRight } from "lucide-vue-next";
-
 const { t } = useI18n();
 const localePath = useLocalePath();
 </script>

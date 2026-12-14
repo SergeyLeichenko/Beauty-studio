@@ -24,3 +24,8 @@ export interface BreadcrumbItem {
   label: string;
   link?: string;
 }
+
+export interface SelectOption {
+  label: string;
+  value: string | number;
+}

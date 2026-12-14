@@ -1,10 +1,6 @@
 import { defineStore } from "pinia";
 import type { Product } from "@/types/product";
-
-export interface CartItem {
-  product: Product;
-  quantity: number;
-}
+import type { CartItem } from "@/types/cart";
 
 export const useCartStore = defineStore("cart", {
   state: () => ({
@@ -66,9 +62,9 @@ export const useCartStore = defineStore("cart", {
       if (!item) return;
 
       if (item.quantity > 1) {
-        item.quantity -= 1;
+        item.quantity -= 1;        
       } else {
-        this.removeFromCart(productId);
+        if (item.quantity === 1) return;
       }
     },
 

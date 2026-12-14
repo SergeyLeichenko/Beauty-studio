@@ -1,11 +1,14 @@
+
 <script setup lang="ts">
 import { useForm } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import { createBookingSchema } from "../schemas/booking.schema";
-import { Asterisk } from "lucide-vue-next";
 
 // Types
-import type { BookingOption, BookingFormPayload } from "@/types/booking";
+import type {
+  BookingOption,
+  BookingFormPayload,
+} from "@/types/booking";
 
 const props = withDefaults(
   defineProps<{
@@ -39,11 +42,44 @@ const { t } = useI18n();
 const getLocalDate = () => {
   const date = new Date();
   const offset = date.getTimezoneOffset();
-  return new Date(date.getTime() - offset * 60_000).toISOString().slice(0, 10);
+
+  return new Date(date.getTime() - offset * 60_000)
+    .toISOString()
+    .slice(0, 10);
 };
 
 const today = getLocalDate();
 
+// Select options
+const serviceOptions = computed(() =>
+  props.services.map((service) => ({
+    label: service.name,
+    value: service.id,
+    translate: false,
+  })),
+);
+
+const specialistOptions = computed(() => [
+  {
+    label: "booking.anySpecialist",
+    value: "",
+  },
+  ...props.specialists.map((specialist) => ({
+    label: specialist.name,
+    value: specialist.id,
+    translate: false,
+  })),
+]);
+
+const timeOptions = computed(() =>
+  props.availableTimes.map((time) => ({
+    label: time,
+    value: time,
+    translate: false,
+  })),
+);
+
+// Validation
 const validationSchema = computed(() =>
   toTypedSchema(createBookingSchema(t, today)),
 );
@@ -59,11 +95,16 @@ const initialValues: BookingFormPayload = {
   comment: "",
 };
 
-const { defineField, errors, handleSubmit, resetForm, isSubmitting } =
-  useForm<BookingFormPayload>({
-    validationSchema,
-    initialValues,
-  });
+const {
+  defineField,
+  errors,
+  handleSubmit,
+  resetForm,
+  isSubmitting,
+} = useForm<BookingFormPayload>({
+  validationSchema,
+  initialValues,
+});
 
 // Form fields
 const [serviceId, serviceAttrs] = defineField("serviceId");
@@ -75,11 +116,12 @@ const [phone, phoneAttrs] = defineField("phone");
 const [email, emailAttrs] = defineField("email");
 const [comment, commentAttrs] = defineField("comment");
 
+// Submit
 const onSubmit = handleSubmit((values) => {
   emit("submit", { ...values });
 });
 
-// Expose reset method to parent if needed
+// Expose reset method to parent
 defineExpose({
   resetForm,
 });
@@ -87,229 +129,101 @@ defineExpose({
 
 <template>
   <form class="space-y-6" novalidate @submit.prevent="onSubmit">
-    <!-- Service selection -->
-    <div>
-      <label
-        for="booking-service"
-        class="mb-2 flex text-sm font-medium text-text"
-      >
-        {{ t("booking.service") }}
-        <Asterisk class="text-error" :size="14" />
-      </label>
+    <!-- Service -->
+    <LayoutFormAppSelect
+      id="booking-service"
+      v-model="serviceId"
+      v-bind="serviceAttrs"
+      label="booking.service"
+      placeholder="booking.selectService"
+      :options="serviceOptions"
+      :required="true"
+      :error="errors.serviceId"
+      :custom-class="''"
+    />
 
-      <select
-        id="booking-service"
-        v-model="serviceId"
-        v-bind="serviceAttrs"
-        class="booking-input"
-        :class="{ 'booking-input--error': errors.serviceId }"
-      >
-        <option value="" disabled>
-          {{ t("booking.selectService") }}
-        </option>
-
-        <option
-          v-for="service in props.services"
-          :key="service.id"
-          :value="service.id"
-        >
-          {{ service.name }}
-        </option>
-      </select>
-
-      <p v-if="errors.serviceId" class="booking-error">
-        {{ errors.serviceId }}
-      </p>
-    </div>
-
-    <!-- Specialist selection -->
-    <div>
-      <label
-        for="booking-specialist"
-        class="mb-2 block text-sm font-medium text-text"
-      >
-        {{ t("booking.specialist") }}
-      </label>
-
-      <select
-        id="booking-specialist"
-        v-model="specialistId"
-        v-bind="specialistAttrs"
-        class="booking-input"
-      >
-        <option value="">
-          {{ t("booking.anySpecialist") }}
-        </option>
-
-        <option
-          v-for="specialist in props.specialists"
-          :key="specialist.id"
-          :value="specialist.id"
-        >
-          {{ specialist.name }}
-        </option>
-      </select>
-    </div>
+    <!-- Specialist -->
+    <LayoutFormAppSelect
+      id="booking-specialist"
+      v-model="specialistId"
+      v-bind="specialistAttrs"
+      label="booking.specialist"
+      :options="specialistOptions"
+    />
 
     <!-- Date and time -->
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <div>
-        <label
-          for="booking-date"
-          class="mb-2 flex text-sm font-medium text-text"
-        >
-          {{ t("booking.date") }}<Asterisk class="text-error" :size="14" />
-        </label>
+      <LayoutFormAppInput
+        id="booking-date"
+        v-model="date"
+        v-bind="dateAttrs"
+        type="date"
+        label="booking.date"
+        :min="today"
+        :error="errors.date"
+        required
+      />
 
-        <input
-          id="booking-date"
-          v-model="date"
-          v-bind="dateAttrs"
-          type="date"
-          :min="today"
-          class="booking-input"
-          :class="{ 'booking-input--error': errors.date }"
-        />
-
-        <p v-if="errors.date" class="booking-error">
-          {{ errors.date }}
-        </p>
-      </div>
-
-      <div>
-        <label
-          for="booking-time"
-          class="mb-2 flex text-sm font-medium text-text"
-        >
-          {{ t("booking.time") }}<Asterisk class="text-error" :size="14" />
-        </label>
-
-        <select
-          id="booking-time"
-          v-model="time"
-          v-bind="timeAttrs"
-          class="booking-input"
-          :class="{ 'booking-input--error': errors.time }"
-        >
-          <option value="" disabled>
-            {{ t("booking.selectTime") }}
-          </option>
-
-          <option
-            v-for="availableTime in props.availableTimes"
-            :key="availableTime"
-            :value="availableTime"
-          >
-            {{ availableTime }}
-          </option>
-        </select>
-
-        <p v-if="errors.time" class="booking-error">
-          {{ errors.time }}
-        </p>
-      </div>
+      <LayoutFormAppSelect
+        id="booking-time"
+        v-model="time"
+        v-bind="timeAttrs"
+        label="booking.time"
+        placeholder="booking.selectTime"
+        :options="timeOptions"
+        :error="errors.time"
+      />
     </div>
 
     <!-- Customer name -->
-    <div>
-      <label
-        for="booking-name"
-        class="mb-2 flex text-sm font-medium text-text"
-      >
-        {{ t("booking.name") }} <Asterisk class="text-error" :size="14" />
-      </label>
-
-      <input
-        id="booking-name"
-        v-model="name"
-        v-bind="nameAttrs"
-        type="text"
-        autocomplete="name"
-        :placeholder="t('booking.namePlaceholder')"
-        class="booking-input"
-        :class="{ 'booking-input--error': errors.name }"
-      />
-
-      <p v-if="errors.name" class="booking-error">
-        {{ errors.name }}
-      </p>
-    </div>
+    <LayoutFormAppInput
+      id="booking-name"
+      v-model="name"
+      v-bind="nameAttrs"
+      label="booking.name"
+      placeholder="booking.namePlaceholder"
+      autocomplete="name"
+      :error="errors.name"
+      required
+    />
 
     <!-- Phone and email -->
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <div>
-        <label
-          for="booking-phone"
-          class="mb-2 flex text-sm font-medium text-text"
-        >
-          {{ t("booking.phone") }}<Asterisk class="text-error" :size="14" />
-        </label>
+      <LayoutFormAppInput
+        id="booking-phone"
+        v-model="phone"
+        v-bind="phoneAttrs"
+        type="tel"
+        label="booking.phone"
+        placeholder="+380..."
+        autocomplete="tel"
+        :error="errors.phone"
+        required
+      />
 
-        <input
-          id="booking-phone"
-          v-model="phone"
-          v-bind="phoneAttrs"
-          type="tel"
-          autocomplete="tel"
-          placeholder="+380..."
-          class="booking-input"
-          :class="{ 'booking-input--error': errors.phone }"
-        />
-
-        <p v-if="errors.phone" class="booking-error">
-          {{ errors.phone }}
-        </p>
-      </div>
-
-      <div>
-        <label
-          for="booking-email"
-          class="mb-2 block text-sm font-medium text-text"
-        >
-          {{ t("booking.email") }}
-        </label>
-
-        <input
-          id="booking-email"
-          v-model="email"
-          v-bind="emailAttrs"
-          type="email"
-          autocomplete="email"
-          placeholder="email@example.com"
-          class="booking-input"
-          :class="{ 'booking-input--error': errors.email }"
-        />
-
-        <p v-if="errors.email" class="booking-error">
-          {{ errors.email }}
-        </p>
-      </div>
+      <LayoutFormAppInput
+        id="booking-email"
+        v-model="email"
+        v-bind="emailAttrs"
+        type="email"
+        label="booking.email"
+        placeholder="email@example.com"
+        autocomplete="email"
+        :error="errors.email"
+      />
     </div>
 
     <!-- Comment -->
-    <div>
-      <label
-        for="booking-comment"
-        class="mb-2 block text-sm font-medium text-text"
-      >
-        {{ t("booking.comment") }}
-      </label>
-
-      <textarea
-        id="booking-comment"
-        v-model="comment"
-        v-bind="commentAttrs"
-        rows="4"
-        maxlength="500"
-        :placeholder="t('booking.commentPlaceholder')"
-        class="booking-input resize-none"
-        :class="{ 'booking-input--error': errors.comment }"
-      />
-
-      <p v-if="errors.comment" class="booking-error">
-        {{ errors.comment }}
-      </p>
-    </div>
+    <LayoutFormAppTextarea
+      id="booking-comment"
+      v-model="comment"
+      v-bind="commentAttrs"
+      label="booking.comment"
+      placeholder="booking.commentPlaceholder"
+      :rows="4"
+      :maxlength="500"
+      :error="errors.comment"
+    />
 
     <!-- Submit -->
     <button
@@ -325,35 +239,3 @@ defineExpose({
     </p>
   </form>
 </template>
-
-<style scoped>
-.booking-input {
-  width: 100%;
-  border: 1px solid var(--theme-border);
-  border-radius: 4px;
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  padding: 13px 15px;
-  font-size: 14px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.booking-input:focus {
-  border-color: var(--theme-primary);
-}
-
-.booking-input::placeholder {
-  color: var(--theme-muted);
-}
-
-.booking-input--error {
-  border-color: var(--theme-error);
-}
-
-.booking-error {
-  margin-top: 6px;
-  font-size: 12px;
-  color: var(--theme-error);
-}
-</style>

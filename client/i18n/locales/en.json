@@ -2,7 +2,6 @@
   "common": {
     "home": "Home",
     "services": "Services",
-    "products": "Products",
     "specialists": "Specialists",
     "about": "About us",
     "contacts": "Contacts",
@@ -258,6 +257,7 @@
       "checkout": "Proceed to checkout",
       "total": "Total"
     },
-    "backToShop": "Back to shop"
+    "backToShop": "Back to shop",
+    "clearCart": "Clear all"
   }
 }

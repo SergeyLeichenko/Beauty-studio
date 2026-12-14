@@ -16,32 +16,12 @@ const emit = defineEmits<{
 <template>
   <div>
     <!-- Loading state -->
-    <div
-      v-if="loading"
-      class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-    >
-      <div
-        v-for="item in 8"
-        :key="item"
-        class="overflow-hidden rounded-2xl border border-border bg-surface"
-      >
-        <div class="aspect-[4/5] animate-pulse bg-surface-alt" />
-
-        <div class="space-y-3 p-5">
-          <div class="h-5 w-3/4 animate-pulse rounded bg-surface-alt" />
-          <div class="h-4 w-full animate-pulse rounded bg-surface-alt" />
-          <div class="h-4 w-1/2 animate-pulse rounded bg-surface-alt" />
-          <div
-            class="mt-5 h-10 w-full animate-pulse rounded-full bg-surface-alt"
-          />
-        </div>
-      </div>
-    </div>
+    <ShopSkeletonLoading v-if="loading" :productLength="products.length" />
 
     <!-- Products -->
     <div
       v-else-if="products.length"
-      class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
     >
       <ShopProductCard
         v-for="product in products"

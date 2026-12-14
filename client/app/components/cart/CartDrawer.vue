@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { X, ShoppingBag, ArrowRight, Trash2 } from "lucide-vue-next";
+import { X, ShoppingBag } from "lucide-vue-next";
 import CartEmpty from "./CartEmpty.vue";
 
 const props = defineProps<{
@@ -119,13 +119,23 @@ onBeforeUnmount(() => {
               <div
                 v-for="item in cartStore.items"
                 :key="item.product.id"
-                class="flex gap-4 border-b border-border py-5"
+                class="flex gap-4 border-border py-5"
               >
                 <CartItem
                   :item="item"
                   @increase="cartStore.increaseQuantity(item.product.id)"
                   @decrease="cartStore.decreaseQuantity(item.product.id)"
                   @remove="cartStore.removeFromCart(item.product.id)"
+                />
+              </div>
+
+              <div class="border-b border-border pb-3">
+                <LayoutAppButton
+                  :name="'shop.clearCart'"
+                  :rounded="'rounded-full'"
+                  :text-color="'text-text'"
+                  :custom-class="'flex w-full justify-center border border-border bg-transparent  hover:border-primary hover:text-white'"
+                  @action="cartStore.clearCart()"
                 />
               </div>
             </div>

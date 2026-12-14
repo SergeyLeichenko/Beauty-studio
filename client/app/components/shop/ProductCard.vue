@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ArrowUpRight, ShoppingBag, Star } from "lucide-vue-next";
-import type { Product } from "@/types/product";
+import type { Product, BadgeLabels } from "@/types/product";
 
 const props = defineProps<{
   product: Product;
@@ -21,7 +21,7 @@ const formatPrice = (price: number) => {
   }).format(price);
 };
 
-const badgeLabels: Record<string, string> = {
+const badgeLabels: Record<BadgeLabels, string> = {
   new: "shop.badges.new",
   bestseller: "shop.badges.bestseller",
   sale: "shop.badges.sale",
@@ -47,7 +47,7 @@ const discount = computed(() => {
     class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
   >
     <!-- Product image -->
-    <div class="relative aspect-[4/5] overflow-hidden bg-surface-alt">
+    <div class="relative aspect-square overflow-hidden bg-surface-alt">
       <NuxtLink
         :to="localePath(`/shop/${product.slug}`)"
         class="block h-full w-full"
@@ -90,10 +90,10 @@ const discount = computed(() => {
     </div>
 
     <!-- Product information -->
-    <div class="flex flex-1 flex-col p-4 sm:p-5">
+    <div class="flex flex-1 flex-col p-3 sm:p-4">
       <NuxtLink :to="localePath(`/shop/${product.slug}`)" class="group/title">
         <h3
-          class="font-display text-lg font-semibold text-text transition-colors group-hover/title:text-primary"
+          class="font-display text-base font-semibold text-text transition-colors group-hover/title:text-primary"
         >
           {{ product.name }}
         </h3>
@@ -130,7 +130,7 @@ const discount = computed(() => {
           type="button"
           :disabled="!product.inStock"
           :aria-label="`${t('shop.addToCart')}: ${product.name}`"
-          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
           @click="emit('addToCart', product)"
         >
           <ShoppingBag :size="19" />
@@ -138,13 +138,12 @@ const discount = computed(() => {
       </div>
 
       <!-- Details link -->
-      <NuxtLink
-        :to="localePath(`/shop/${product.slug}`)"
-        class="mt-4 flex items-center justify-between border-t border-border pt-3 text-sm font-medium text-text-secondary transition-colors hover:text-primary"
-      >
-        {{ t("shop.viewDetails") }}
-        <ArrowUpRight :size="17" />
-      </NuxtLink>
+      <LayoutAppButton
+        :name="'shop.viewDetails'"
+        :link="`/shop/${product.slug}`"
+        :text-color="'text-text'"
+        :custom-class="'mt-4 flex items-center justify-between border-t border-border pt-3 text-sm font-medium text-text-secondary transition-colors bg-transparent hover:text-primary hover:bg-transparent'"
+      />
     </div>
   </article>
 </template>

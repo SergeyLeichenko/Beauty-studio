@@ -1,5 +1,7 @@
 <script setup lang="ts">
+// Types
 import type { Product } from "@/types/product";
+import type { BreadcrumbItem } from "@/types/app";
 
 const { t } = useI18n();
 const localePath = useLocalePath();
@@ -7,21 +9,23 @@ const localePath = useLocalePath();
 const productsStore = useProductsStore();
 const cartStore = useCartStore();
 
-const breadcrumbs = computed(() => [
-  {
-    label: t("common.home"),
-    to: "/",
-  },
-  {
-    label: t("common.shop"),
-    to: "/shop",
-  },
-]);
+const heroSection = {
+  icon: true,
+  upTitle: "servicesPage.eyebrow",
+  title: "shop.hero.title",
+  description: "shop.hero.subtitle",
+};
 
-const heroSection = computed(() => ({
-  title: t("shop.hero.title"),
-  subtitle: t("shop.hero.subtitle"),
-}));
+const breadcrumbs: BreadcrumbItem[] = [
+  {
+    label: "common.home",
+    link: "/",
+  },
+  {
+    label: "common.shop",
+    link: "/shop",
+  },
+];
 
 // Temporary demo products
 const demoProducts: Product[] = [
@@ -33,7 +37,7 @@ const demoProducts: Product[] = [
     price: 450,
     oldPrice: 520,
     category: "shampoo",
-    image: "/images/products/shampoo.jpg",
+    image: "/images/01_shampoo.png",
     badge: "bestseller",
     rating: 4.9,
     reviewsCount: 24,
@@ -47,7 +51,7 @@ const demoProducts: Product[] = [
     description: "Nourishing conditioner for damaged and dry hair.",
     price: 390,
     category: "conditioner",
-    image: "/images/products/conditioner.jpg",
+    image: "/images/02_conditioner.png",
     badge: "new",
     rating: 4.8,
     reviewsCount: 16,
@@ -61,7 +65,7 @@ const demoProducts: Product[] = [
     price: 620,
     oldPrice: 700,
     category: "mask",
-    image: "/images/products/mask.jpg",
+    image: "/images/03_hair-mask.png",
     badge: "sale",
     rating: 5,
     reviewsCount: 32,
@@ -74,7 +78,7 @@ const demoProducts: Product[] = [
     description: "Professional styling spray with flexible hold.",
     price: 350,
     category: "styling",
-    image: "/images/products/spray.jpg",
+    image: "/images/04_hair-spray.png",
     rating: 4.7,
     reviewsCount: 12,
     inStock: true,
@@ -86,7 +90,7 @@ const demoProducts: Product[] = [
     description: "Lightweight oil for shine and smoothness.",
     price: 490,
     category: "care",
-    image: "/images/products/oil.jpg",
+    image: "/images/05_hair-oil.png",
     rating: 4.9,
     reviewsCount: 19,
     inStock: true,
@@ -98,7 +102,7 @@ const demoProducts: Product[] = [
     description: "Adds volume and freshness to fine hair.",
     price: 420,
     category: "shampoo",
-    image: "/images/products/volume-shampoo.jpg",
+    image: "/images/06_volume-shampoo.png",
     rating: 4.6,
     reviewsCount: 8,
     inStock: false,
@@ -110,7 +114,7 @@ const demoProducts: Product[] = [
     description: "Helps make hair smooth and easy to comb.",
     price: 410,
     category: "conditioner",
-    image: "/images/products/smooth-conditioner.jpg",
+    image: "/images/07_smooth-conditioner.png",
     rating: 4.8,
     reviewsCount: 14,
     inStock: true,
@@ -122,7 +126,7 @@ const demoProducts: Product[] = [
     description: "Deep nourishment for healthy-looking hair.",
     price: 680,
     category: "mask",
-    image: "/images/products/nourishing-mask.jpg",
+    image: "/images/08_nourishing-hair-mask.png",
     rating: 4.9,
     reviewsCount: 21,
     inStock: true,
@@ -162,38 +166,23 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="min-h-screen bg-background">
+  <div class="bg-background">
+    <!-- Breadcrumbs -->
+    <div class="mx-auto max-w-7xl lg:px-8">
+      <LayoutAppBreadcrumbs :items="breadcrumbs" />
+    </div>
+
     <!-- Hero -->
-    <section class="relative overflow-hidden bg-surface-alt">
+    <section class="relative overflow-hidden">
       <div
-        class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+        class="mx-auto max-w-7xl sm:px-6 sm:py-20 lg:px-8 lg:py-24"
       >
-        <LayoutAppBreadcrumbs :items="breadcrumbs" />
-
-        <div class="mt-10 max-w-2xl">
-          <span
-            class="text-sm font-medium uppercase tracking-[0.2em] text-primary"
-          >
-            Beauty Studio
-          </span>
-
-          <h1
-            class="mt-4 font-display text-4xl font-semibold leading-tight text-text sm:text-5xl lg:text-6xl"
-          >
-            {{ heroSection.title }}
-          </h1>
-
-          <p
-            class="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg"
-          >
-            {{ heroSection.subtitle }}
-          </p>
-        </div>
+        <LayoutAppTitle :item="heroSection" />
       </div>
     </section>
 
     <!-- Shop content -->
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <section class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
       <!-- Search -->
       <div class="mx-auto max-w-2xl">
         <ShopProductSearch v-model="searchQuery" />
@@ -241,5 +230,5 @@ useSeoMeta({
         @add-to-cart="handleAddToCart"
       />
     </section>
-  </main>
+  </div>
 </template>
