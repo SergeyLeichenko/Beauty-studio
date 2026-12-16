@@ -4,7 +4,6 @@ import type { Product } from "@/types/product";
 import type { BreadcrumbItem } from "@/types/app";
 
 const { t } = useI18n();
-const localePath = useLocalePath();
 
 const productsStore = useProductsStore();
 const cartStore = useCartStore();

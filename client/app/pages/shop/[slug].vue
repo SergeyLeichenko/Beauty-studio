@@ -8,6 +8,9 @@ import {
   Check,
 } from "lucide-vue-next";
 
+// Types
+import type { BreadcrumbItem } from "@/types/app";
+
 const route = useRoute();
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
@@ -15,11 +18,34 @@ const localePath = useLocalePath();
 const productsStore = useProductsStore();
 const cartStore = useCartStore();
 
+// Data
 const quantity = ref(1);
 
+// Computed
 const product = computed(() => {
   return productsStore.products.find((item) => item.slug === route.params.slug);
 });
+
+const totalPrice = computed(() => {
+  if (!product.value) return 0;
+
+  return product.value.price * quantity.value;
+});
+
+const breadcrumbs: BreadcrumbItem[] = [
+  {
+    label: t("common.home"),
+    link: "/",
+  },
+  {
+    label: t("common.shop"),
+    link: "/shop",
+  },
+  {
+    label: product.value?.name ?? "",
+    link: `/shop/${route.params.slug}`,
+  },
+];
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat(locale.value === "uk" ? "uk-UA" : "en-US", {
@@ -29,12 +55,7 @@ const formatPrice = (price: number) => {
   }).format(price);
 };
 
-const totalPrice = computed(() => {
-  if (!product.value) return 0;
-
-  return product.value.price * quantity.value;
-});
-
+// Methods
 const increaseQuantity = () => {
   if (product.value?.inStock) {
     quantity.value += 1;
@@ -57,21 +78,7 @@ const addToCart = () => {
   quantity.value = 1;
 };
 
-const breadcrumbs = computed(() => [
-  {
-    label: t("common.home"),
-    to: "/",
-  },
-  {
-    label: t("common.shop"),
-    to: "/shop",
-  },
-  {
-    label: product.value?.name ?? "",
-    to: `/shop/${route.params.slug}`,
-  },
-]);
-
+// Watch
 watch(
   () => route.params.slug,
   () => {
@@ -79,6 +86,7 @@ watch(
   },
 );
 
+// Seo
 useSeoMeta({
   title: () =>
     product.value
@@ -93,19 +101,10 @@ useSeoMeta({
   <main class="min-h-screen bg-background">
     <div
       v-if="product"
-      class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16"
+      class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-1"
     >
       <!-- Breadcrumbs -->
       <LayoutAppBreadcrumbs :items="breadcrumbs" />
-
-      <!-- Back to shop -->
-      <NuxtLink
-        :to="localePath('/shop')"
-        class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-primary"
-      >
-        <ArrowLeft :size="17" />
-        {{ t("shop.backToShop") }}
-      </NuxtLink>
 
       <!-- Product details -->
       <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
@@ -154,7 +153,8 @@ useSeoMeta({
             </div>
 
             <span class="text-sm text-muted">
-              ({{ product.reviewsCount ?? 0 }} {{ t("shop.reviews") }})
+              ({{ product.reviewsCount ?? 0 }}
+              {{ t("shop.reviews", Number(product.reviewsCount ?? 0)) }})
             </span>
           </div>
 
@@ -237,7 +237,7 @@ useSeoMeta({
           </button>
 
           <p class="mt-4 text-center text-sm text-text-secondary">
-            {{ t("shop.productTotal") }}:
+            {{ t("shop.cart.total") }}:
             <span class="font-semibold text-text">
               {{ formatPrice(totalPrice) }}
             </span>

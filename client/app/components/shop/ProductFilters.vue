@@ -106,7 +106,7 @@ const resetFilters = () => {
       />
 
       <!-- Maximum price -->
-      <LayoutAppInput
+      <LayoutFormAppInput
         :model-value="modelValue.maxPrice"
         type="number"
         :label="'shop.filters.maxPrice'"
@@ -125,36 +125,12 @@ const resetFilters = () => {
     <div
       class="mt-6 border-t border-border pt-5 grid grid-cols-1 gap-6 md:grid-cols-3"
     >
-      <LayoutAppSelect
+      <LayoutFormAppSelect
         :model-value="modelValue.sort"
         :label="'shop.filters.sortBy'"
         :options="sortOptions"
         @update:model-value="updateFilter('sort', $event as ProductSortOption)"
       />
     </div>
-    <!-- <div class="mt-6 border-t border-border pt-5">
-      <label
-        for="product-sort"
-        class="mb-2 block text-sm font-medium text-text"
-      >
-        {{ t("shop.filters.sortBy") }}
-      </label>
-
-      <select
-        id="product-sort"
-        :value="modelValue.sort"
-        class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-text outline-none transition-colors focus:border-primary md:max-w-xs"
-        @change="
-          updateFilter(
-            'sort',
-            ($event.target as HTMLSelectElement).value as ProductSortOption,
-          )
-        "
-      >
-        <option v-for="option in sortOptions" :key="option" :value="option">
-          {{ t(sortLabels[option]) }}
-        </option>
-      </select>
-    </div> -->
   </section>
 </template>

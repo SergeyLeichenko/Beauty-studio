@@ -16,6 +16,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    vueI18n: "./i18n.config.ts",
     defaultLocale: "uk",
     strategy: "prefix_except_default",
     langDir: "locales",

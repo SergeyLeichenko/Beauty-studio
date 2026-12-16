@@ -75,8 +75,7 @@ const handleInput = (event: Event) => {
       :placeholder="placeholder ? t(placeholder) : ''"
       :disabled="disabled"
       :required="required"
-      class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-text outline-none transition-colors focus:border-primary disabled:cursor-not-allowed disabled:opacity-60"
-      :class="(customClass, { 'border-error': error })"
+      :class="[customClass, { 'border-error': error }]"
       @input="handleInput"
     />
   </div>

@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Search } from "lucide-vue-next";
 
@@ -70,7 +69,7 @@ onBeforeUnmount(() => {
       v-model="searchInput"
       type="search"
       :placeholder="placeholder || t('shop.search.placeholder')"
-      :custom-class="'h-12 w-full rounded-full border border-border bg-surface py-3 pl-12 pr-12 text-sm text-text outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10'"
+      :custom-class="'h-12 w-full rounded-full border border-border bg-surface py-3 px-10 text-sm text-text outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10'"
     />
 
     <button
@@ -79,7 +78,6 @@ onBeforeUnmount(() => {
       :aria-label="t('shop.search.clear')"
       class="absolute right-4 top-1/2 flex -translate-y-1/2 items-center justify-center text-muted transition-colors hover:text-text"
       @click="clearSearch"
-    >
-    </button>
+    ></button>
   </div>
 </template>

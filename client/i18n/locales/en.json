@@ -240,6 +240,7 @@
     "addToCart": "Add to cart",
     "viewDetails": "View details",
     "outOfStock": "Out of stock",
+    "inStock": "In stock",
     "empty": {
       "title": "No products found",
       "description": "Try changing your search query or resetting the filters."
@@ -258,6 +259,76 @@
       "total": "Total"
     },
     "backToShop": "Back to shop",
-    "clearCart": "Clear all"
+    "clearCart": "Clear all",
+    "reviews": "review | reviews",
+    "notFound": {
+      "title": "No products found",
+      "description": "Unfortunately, we couldn't find anything matching your search. Try changing your search query or filters."
+    },
+    "quantity": "Quantity",
+    "items": "item | items"
+  },
+  "checkout": {
+    "payment": {
+      "title": "Payment method",
+      "card": "Card payment",
+      "cardDescription": "Pay online using your bank card",
+      "cash": "Cash on delivery",
+      "cashDescription": "Pay the courier when your order arrives"
+    },
+    "contact": {
+      "title": "Contact information",
+      "description": "Enter your contact details",
+      "name": "Full name",
+      "namePlaceholder": "Your name",
+      "phone": "Phone number",
+      "phonePlaceholder": "+380 XX XXX XX XX",
+      "email": "Email address",
+      "emailPlaceholder": "Your email"
+    },
+    "delivery": {
+      "title": "Delivery address",
+      "description": "The courier will deliver your order to this address",
+      "city": "City",
+      "cityPlaceholder": "Your city",
+      "street": "Street",
+      "streetPlaceholder": "Street name",
+      "building": "Building",
+      "buildingPlaceholder": "Building number",
+      "apartment": "Apartment",
+      "apartmentPlaceholder": "Apartment number"
+    },
+    "comment": {
+      "title": "Order comment",
+      "placeholder": "Additional information for the courier..."
+    },
+    "summary": {
+      "title": "Your order",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "free": "Free",
+      "total": "Total",
+      "submit": "Place order",
+      "terms": "By placing your order, you agree to the purchase terms.",
+      "processing": "Processing..."
+    },
+    "title": "Checkout",
+    "description": "Enter your contact details and delivery address",
+    "backToShop": "Back to shop",
+    "validation": {
+      "name": "Please enter your full name",
+      "phone": "Please enter your phone number",
+      "phoneInvalid": "Please enter a valid phone number",
+      "email": "Please enter your email address",
+      "emailInvalid": "Please enter a valid email address",
+      "city": "Please enter your city",
+      "street": "Please enter your street",
+      "building": "Please enter your building number"
+    },
+    "success": {
+      "title": "Order placed successfully!",
+      "description": "Thank you for your purchase! Our manager will contact you to confirm your order.",
+      "backToShop": "Back to shop"
+    }
   }
 }
